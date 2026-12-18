@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OUR HOME JOURNEY — 12 VICKERS RD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --bg: #f4f4f1;
+  --surface: #ffffff;
+  --surface-alt: #eaeae5;
+  --ink: #111111;
+  --mute: #6b6b66;
+  --line: #d6d6d0;
+  --accent: #111111;
+  --signal: #e0522c;
+  --ok: #26734d;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --disp: 'Space Grotesk', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Editorial Status Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(244, 244, 241, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.topbar-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  margin-right: 6px;
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+/* Editorial Header */
+.hero-header {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  align-items: end;
+}
+@media (max-width: 760px) { .hero-header { grid-template-columns: 1fr; } }
+
+.kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+h1 {
+  font-family: var(--disp);
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.progress-wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.bar {
+  height: 4px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Index Navigation (A 01, B 02 style) */
+.index-nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 28px;
+}
+@media (max-width: 760px) { .index-nav { grid-template-columns: repeat(3, 1fr); } }
+.index-nav button {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  padding: 14px 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--mute);
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.index-nav button:last-child { border-right: 0; }
+.index-nav button:hover { background: var(--surface); color: var(--ink); }
+.index-nav button.on {
+  background: var(--ink);
+  color: #ffffff;
+}
+.index-nav .code {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+.index-nav .lbl {
+  font-family: var(--disp);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Tab Sections with Smooth Motion */
+.tabs > section { display: none; }
+.tabs > section.on {
+  display: block;
+  animation: fadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Swiss Grid Panels */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.panel-head h2 {
+  font-family: var(--disp);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.tag.live { border-color: var(--ok); color: var(--ok); }
+
+/* Inputs & Buttons */
+input, select, textarea {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 9px 11px;
+  width: 100%;
+  border-radius: 0;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+  background: var(--surface);
+}
+textarea { min-height: 76px; resize: vertical; }
+label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  margin: 10px 0 4px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.btn {
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+  padding: 9px 16px;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.18s ease;
+}
+.btn:hover { background: var(--signal); border-color: var(--signal); }
+.btn.g {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn.g:hover { border-color: var(--ink); background: var(--surface-alt); }
+.btn.sm { padding: 5px 10px; font-size: 10.5px; }
+
+/* Checklist Rows */
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.2s;
+}
+.step:last-child { border-bottom: 0; }
+.step input[type=checkbox] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+  cursor: pointer;
+  flex: none;
+}
+.step .n { flex: 1; font-size: 14px; }
+.step.done .n { text-decoration: line-through; color: var(--mute); }
+.step input[type=date] { width: 142px; font-family: var(--mono); font-size: 11.5px; padding: 5px 8px; }
+
+/* Metrics */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  margin-top: 16px;
+}
+@media (max-width: 600px) { .metric-grid { grid-template-columns: 1fr; } }
+.metric {
+  padding: 16px;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+.metric:last-child { border-right: 0; }
+.metric .m-lbl { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); }
+.metric .m-val { font-family: var(--disp); font-size: 1.9rem; font-weight: 500; letter-spacing: -0.03em; margin-top: 4px; }
+
+/* Photo Strip */
+.gal { display: flex; gap: 10px; overflow-x: auto; margin: 12px 0; padding-bottom: 6px; }
+.ph { position: relative; flex: none; width: 190px; height: 126px; border: 1px solid var(--line); overflow: hidden; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.ph:hover img { transform: scale(1.04); }
+.ph button {
+  position: absolute; top: 6px; right: 6px; border: 0; width: 22px; height: 22px;
+  background: var(--ink); color: #fff; cursor: pointer; font-family: var(--mono); font-size: 12px;
+}
+.add {
+  flex: none; width: 190px; height: 126px; border: 1px dashed var(--mute);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  margin: 0; cursor: pointer; color: var(--mute); font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.06em; padding: 10px; transition: all 0.2s;
+}
+.add:hover { border-color: var(--ink); color: var(--ink); background: var(--bg); }
+
+/* 3D Viewport */
+.viewport-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #ecece7;
+}
+.viewport-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(6px);
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+/* Logs & Lists */
+.log { padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.log time { font-family: var(--mono); font-size: 11px; color: var(--mute); }
+ul.clean { margin: 8px 0; padding-left: 18px; }
+ul.clean li { margin-bottom: 6px; }
+.row { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Auth & Toast */
+#auth-box { max-width: 420px; margin: 80px auto; }
+#toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 90;
+  background: var(--ink); color: #fff; padding: 11px 16px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(17,17,17,0.92);
+  z-index: 99; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 100%; max-height: 90vh; border: 1px solid #444; }
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" alt="Full size"></div>
+
+<!-- SIGN IN SCREEN -->
+<main id="auth-screen" style="display:none">
+  <div id="auth-box" class="panel">
+    <div class="kicker">PRIVATE ARCHIVE // TWO-PERSON ACCESS</div>
+    <h1 style="font-size:2rem;margin-bottom:8px">Our Home Journey</h1>
+    <p style="color:var(--mute);margin-bottom:16px">Sign in to access the live synced dossier for 12 Vickers Road.</p>
+    <label>Email Address</label>
+    <input id="login-email" type="email" placeholder="name@example.com">
+    <label>Password</label>
+    <input id="login-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')signIn()">
+    <div id="auth-err" style="font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px"></div>
+    <button class="btn" style="width:100%;margin-top:16px" onclick="signIn()">Enter Workspace -></button>
+  </div>
+</main>
+
+<!-- MAIN APP SCREEN -->
+<div id="app-screen" style="display:none">
+  <div class="topbar">
+    <div class="topbar-group">
+      <span><span class="dot" id="sync-dot"></span><span id="sync-status">SYNCED LIVE</span></span>
+      <span id="uk-clock" style="color:var(--mute)">--:--:--, LONDON</span>
+    </div>
+    <div class="topbar-group">
+      <span id="user-badge" style="color:var(--mute)"></span>
+      <button class="btn g sm" onclick="signOut()">Sign Out</button>
+    </div>
+  </div>
+
+  <main>
+    <header class="hero-header">
+      <div>
+        <div class="kicker">DOSSIER 01 // 12 VICKERS ROAD, ERITH DA8</div>
+        <h1>Our Home Journey</h1>
+      </div>
+      <div class="hero-meta">
+        <div class="progress-wrap">
+          <div class="progress-top">
+            <span>COMPLETION PROGRESS</span>
+            <span><b id="pct">0%</b> (<span id="pcttxt">0/16</span>)</span>
+          </div>
+          <div class="bar"><i id="pbar" style="width:0"></i></div>
+        </div>
+      </div>
+    </header>
+
+    <nav id="nav" class="index-nav"></nav>
+
+    <div class="tabs">
+      <!-- A 01: JOURNEY -->
+      <section id="t-journey">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Mortgage &amp; Adviser Brief</h2>
+            <span class="tag live">OFFER ACCEPTED · £350,000</span>
+          </div>
+          <textarea id="mnotes" style="min-height:150px" onchange="S.mnotes=this.value;note('Updated mortgage & adviser brief');save()"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Purchase Milestones</h2>
+            <span class="tag">CHRONOLOGICAL</span>
+          </div>
+          <div id="steps"></div>
+          <div class="row" style="margin-top:14px">
+            <input id="newstep" placeholder="Add a custom milestone..." onkeydown="if(event.key==='Enter')addStep()" style="flex:1">
+            <button class="btn" onclick="addStep()">+ Add Step</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- B 02: PROPERTIES -->
+      <section id="t-props">
+        <div id="props"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Log Another Property</h2>
+            <span class="tag">SHORTLIST</span>
+          </div>
+          <div class="grid">
+            <div><label>Address / Name</label><input id="p-addr"></div>
+            <div><label>Asking Price (£)</label><input id="p-price" type="number"></div>
+            <div><label>Bedrooms</label><input id="p-beds" type="number"></div>
+            <div><label>Listing URL</label><input id="p-link" placeholder="https://"></div>
+          </div>
+          <label>Field Notes (Pros, Cons, Impressions)</label>
+          <textarea id="p-notes"></textarea>
+          <button class="btn" style="margin-top:12px" onclick="addProp()">Save to Shortlist</button>
+        </div>
+      </section>
+
+      <!-- C 03: 3D PLAN -->
+      <section id="t-plan">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Spatial Model &amp; Layout Study</h2>
+            <span class="tag">~864 SQ FT INTERNAL</span>
+          </div>
+          <div class="row" style="margin-bottom:14px">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button id="mode-now" class="btn" onclick="setPlanMode('now')">01 // As It Is Now</button>
+              <button id="mode-after" class="btn g" onclick="setPlanMode('after')">02 // After Our Changes</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button id="fl-both" class="btn sm" onclick="setFloor('both')">All Floors</button>
+              <button id="fl-0" class="btn g sm" onclick="setFloor('0')">Ground</button>
+              <button id="fl-1" class="btn g sm" onclick="setFloor('1')">First</button>
+            </div>
+          </div>
+          <div class="viewport-wrap">
+            <div class="viewport-hud" id="hud-label">MODE: CURRENT LAYOUT // DRAG TO ORBIT · SCROLL TO ZOOM</div>
+            <div id="c3d" style="height:440px;touch-action:none;overflow:hidden"></div>
+          </div>
+          <div id="rbtns" class="row" style="justify-content:flex-start;margin-top:12px;gap:6px"></div>
+          <div id="rpanel"></div>
+        </div>
+      </section>
+
+      <!-- D 04: BUDGET -->
+      <section id="t-budget">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Capital &amp; Mortgage Model</h2>
+            <span class="tag">HALIFAX 95% LTV</span>
+          </div>
+          <div class="grid">
+            <div><label>Target / Offer Price (£)</label><input id="b-price" type="number" oninput="S.budget.price=+this.value;render()" onchange="note('Updated target price');save()"></div>
+            <div><label>Deposit (£)</label><input id="b-dep" type="number" oninput="S.budget.deposit=+this.value;render()" onchange="note('Updated deposit');save()"></div>
+            <div><label>Interest Rate (%)</label><input id="b-rate" type="number" step="0.1" oninput="S.budget.rate=+this.value;render()" onchange="note('Updated interest rate');save()"></div>
+            <div><label>Term (Years)</label><input id="b-term" type="number" oninput="S.budget.term=+this.value;render()" onchange="note('Updated mortgage term');save()"></div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric"><div class="m-lbl">Loan Principal</div><div class="m-val" id="b-loan">£0</div></div>
+            <div class="metric"><div class="m-lbl">Deposit Share</div><div class="m-val" id="b-pct">0%</div></div>
+            <div class="metric"><div class="m-lbl">Est. Monthly</div><div class="m-val" id="b-mo">£0</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Transaction &amp; Legal Costs</h2>
+            <span class="tag">UPFRONT CASH</span>
+          </div>
+          <div id="b-costs"></div>
+          <div class="row" style="margin-top:12px">
+            <input id="c-name" placeholder="Cost description (e.g. Moving van)" style="flex:1">
+            <input id="c-amt" type="number" placeholder="£" style="width:130px">
+            <button class="btn" onclick="addCost()">+ Add</button>
+          </div>
+          <div class="row" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">
+            <span style="font-family:var(--mono);font-size:12px;text-transform:uppercase">Total Upfront Cash Required (Deposit + Fees)</span>
+            <b id="b-upfront" style="font-family:var(--disp);font-size:1.4rem">£0</b>
+          </div>
+        </div>
+      </section>
+
+      <!-- E 05: HOME PLANS -->
+      <section id="t-plans">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Post-Completion Works</h2>
+            <span class="tag" id="pl-total">£0 – £0</span>
+          </div>
+          <div id="plans"></div>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+            <div class="kicker">PRE-WORK COMPLIANCE CHECKLIST</div>
+            <ul class="clean">
+              <li>Building Control sign-off for relocating/adding the upstairs bathroom in Bedroom 3</li>
+              <li>APHA registration for keeping hens in the garden</li>
+              <li>Solicitor title check for any restrictive covenants on livestock or outbuildings</li>
+              <li>Hold all material orders until formal completion</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Add Renovation Scope</h2></div>
+          <div class="grid">
+            <div><label>Scope Item</label><input id="pl-n"></div>
+            <div><label>Low Estimate (£)</label><input id="pl-lo" type="number"></div>
+            <div><label>High Estimate (£)</label><input id="pl-hi" type="number"></div>
+          </div>
+          <button class="btn" style="margin-top:12px" onclick="addPlan()">+ Add Scope</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Conservatory &amp; Indoor Pond Spec</h2>
+            <span class="tag">SHED 01 // 4'3" × 3'11"</span>
+          </div>
+          <ul class="clean">
+            <li><b>Basin Build:</b> Sloped dug-earth bowl (~75 × 65 cm top, 45 cm deep; ~120–150L actual volume — measure on fill), 25–30 cm wall margin, sand bed, 2×2m fleece &amp; EPDM liner, boulder rim, cobbles &amp; bogwood.</li>
+            <li><b>Filtration &amp; Climate:</b> OASE Filtral unit, warm-white spotlight on smart plug, humidistat extractor fan, 500×500 or 600×600mm rooflight, thermometer, starter bacteria, test kit &amp; dechlorinator.</li>
+            <li><b>Planting Palette:</b> Underwater: 1× Hornwort, 1× Elodea densa, 1× Starwort. Shelf baskets, floating plants, dry boulder rim plants, Kentia Palm, Umbrella Papyrus, wall-mounted Boston Fern &amp; bathroom humidity plants.</li>
+            <li><b>Unheated Stocking:</b> 5 Youkihi Orange Medaka, 3 Platinum White Medaka, 5 Long Fin White Cloud Minnows, 3 Golden White Cloud Minnows, 10 Cherry Shrimp.</li>
+            <li><b>Commissioning:</b> Cycle 3–4 weeks -> introduce Cherry Shrimp &amp; White Clouds in week 4 -> introduce Medaka in week 6.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- F 06: CHANGE LOG -->
+      <section id="t-log">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Running Audit &amp; Decision Log</h2>
+            <span class="tag">LIVE HISTORY</span>
+          </div>
+          <div class="row" style="margin-bottom:14px">
+            <input id="lognote" placeholder="Record a call, decision, or update..." onkeydown="if(event.key==='Enter')addManualNote()" style="flex:1">
+            <button class="btn" onclick="addManualNote()">Post Entry</button>
+          </div>
+          <div id="logs"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://hocgtabtkzgnidaswyoq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_GF0pBSfGPMuIUtMqhDY21Q_W2oibwXI';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let activeTab = 'journey';
+let planMode = 'now';
+let currentFloor = 'both';
+let selectedRoomId = null;
+
+// Live London Clock
+function updateClock() {
+  const el = document.getElementById('uk-clock');
+  if (!el) return;
+  const now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour12: false });
+  el.textContent = now + ', LONDON';
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+const DEFAULT_STATE = {
+  mnotes: "Adviser: Charlotte (Halifax DIP valid until 17 Feb 2027, 95% LTV / 5% deposit = £17,500 deposit, £332,500 loan; max budget £375k, £37k total savings).\nSolicitor: Birchall Blackburn Law (£1,724.80 incl. £50+VAT discount, on Halifax panel with no lender fee).\nOffer accepted: 16 Dec at £350,000 (reduced from £375,000 on 06/12/2026).\nPending: Confirm full postcode & house number (12 Vickers Road) with Acorn for Charlotte, and confirm exact date Ikram moved from Ltd company to self-employed.",
+  steps: [
+    {t:"Agree our budget together",d:"2026-10-15",done:true},
+    {t:"Check our credit and savings",d:"2026-10-20",done:true},
+    {t:"Get a mortgage pre-approval (Halifax DIP)",d:"2026-11-19",done:true},
+    {t:"Start viewing homes",d:"2026-12-01",done:true},
+    {t:"Shortlist favourites",d:"2026-12-10",done:true},
+    {t:"Make an offer (£350,000)",d:"2026-12-16",done:true},
+    {t:"Offer accepted",d:"2026-12-16",done:true},
+    {t:"Appoint a solicitor — Birchall Blackburn Law (onboarding complete)",d:"2026-12-17",done:true},
+    {t:"Confirm full postcode & Ikram's self-employed date to Charlotte",d:"",done:false},
+    {t:"Memorandum of Sale issued by Acorn",d:"",done:false},
+    {t:"Full mortgage application submitted & Halifax valuation",d:"",done:false},
+    {t:"Book RICS HomeBuyer survey",d:"",done:false},
+    {t:"Local searches & title check completed",d:"",done:false},
+    {t:"Tenants move out (expected mid-January 2027)",d:"",done:false},
+    {t:"Lifetime ISA withdrawal with solicitor & exchange contracts",d:"",done:false},
+    {t:"Completion & move-in day!",d:"",done:false}
+  ],
+  props: [
+    {
+      addr: "12 Vickers Road, Erith DA8",
+      price: 350000,
+      beds: 3,
+      link: "https://www.zoopla.co.uk",
+      status: "Offer accepted",
+      notes: "Agent: Acorn (Northumberland Heath). Mid-terraced freehold, ~864 sq ft (898 sq ft with sheds), £405/sq ft.\nPros: Chain free, freehold, private 46ft rear garden, near Abbey Wood (Elizabeth line) & primary schools, reduced from £375k on 06/12/2026.\nTo check: Currently 1 ground-floor shower room (planning upstairs bath in Bed 3), on-street parking, EPC D, Council Tax Band C, tenants vacating mid-Jan 2027.",
+      photos: []
+    }
+  ],
+  budget: {
+    price: 350000,
+    deposit: 17500,
+    rate: 4.5,
+    term: 25,
+    costs: [
+      {n:"Stamp Duty (first-time buyer est.)",amt:2500},
+      {n:"Birchall Blackburn Law (conveyancing)",amt:1724.80},
+      {n:"RICS Survey (estimate)",amt:550}
+    ]
+  },
+  plans: [
+    {n:"Conservatory conversion & indoor pond (Shed 1)",lo:2577,hi:4191},
+    {n:"Upstairs bathroom in Bedroom 3",lo:8440,hi:13530},
+    {n:"Raised vegetable beds",lo:220,hi:380},
+    {n:"Hens in garden setup",lo:230,hi:330},
+    {n:"Compost bin, bird bath & feeder",lo:145,hi:250},
+    {n:"Ground-floor dining area & laundry shed (Shed 2)",lo:0,hi:0}
+  ],
+  roomPhotos: {},
+  logs: [
+    {t: new Date().toLocaleString('en-GB'), msg: "Initialised live workspace for 12 Vickers Road"}
+  ]
+};
+
+let S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+async function initAuth() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) onLoggedIn(session.user);
+  else document.getElementById('auth-screen').style.display = 'block';
+  sb.auth.onAuthStateChange((_event, session) => {
+    if (session) onLoggedIn(session.user);
+    else {
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('auth-screen').style.display = 'block';
+    }
+  });
+}
+
+async function signIn() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-pass').value;
+  document.getElementById('auth-err').textContent = 'AUTHENTICATING...';
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) document.getElementById('auth-err').textContent = error.message.toUpperCase();
+}
+
+async function signOut() { await sb.auth.signOut(); }
+
+async function onLoggedIn(user) {
+  currentUser = user;
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'block';
+  document.getElementById('user-badge').textContent = 'USER // ' + user.email.split('@')[0];
+  await loadState();
+  subscribeRealtime();
+}
+
+async function loadState() {
+  setSyncStatus('LOADING DOSSIER...', '#c99a2e');
+  const { data, error } = await sb.from('journey_state').select('data').eq('id', 1).maybeSingle();
+  if (data && data.data) {
+    S = { ...DEFAULT_STATE, ...data.data };
+    if (!S.roomPhotos) S.roomPhotos = {};
+  } else if (!error) {
+    await sb.from('journey_state').upsert({ id: 1, data: S, updated_by: currentUser.email });
+  }
+  setSyncStatus('SYNCED LIVE', '#26734d');
+  render();
+}
+
+async function save() {
+  setSyncStatus('SAVING...', '#c99a2e');
+  const { error } = await sb.from('journey_state').upsert({
+    id: 1,
+    data: S,
+    updated_at: new Date().toISOString(),
+    updated_by: currentUser ? currentUser.email : 'unknown'
+  });
+  if (error) setSyncStatus('SYNC ERROR: ' + error.message, '#e0522c');
+  else setSyncStatus('SAVED & SYNCED', '#26734d');
+}
+
+function subscribeRealtime() {
+  sb.channel('journey-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'journey_state', filter: 'id=eq.1' }, payload => {
+      if (payload.new && payload.new.data) {
+        S = { ...DEFAULT_STATE, ...payload.new.data };
+        if (!S.roomPhotos) S.roomPhotos = {};
+        const who = (payload.new.updated_by || 'partner').split('@')[0];
+        setSyncStatus('UPDATED BY ' + who.toUpperCase(), '#26734d');
+        if (currentUser && payload.new.updated_by !== currentUser.email) {
+          showToast('LIVE UPDATE FROM ' + who.toUpperCase());
+        }
+        render();
+      }
+    })
+    .subscribe();
+}
+
+function setSyncStatus(txt, color) {
+  document.getElementById('sync-status').textContent = txt;
+  document.getElementById('sync-dot').style.background = color;
+}
+
+function note(msg) {
+  const who = currentUser ? currentUser.email.split('@')[0] : '';
+  S.logs.unshift({ t: new Date().toLocaleString('en-GB') + (who ? ' · ' + who : ''), msg });
+  if (S.logs.length > 100) S.logs.pop();
+}
+
+const TABS = [
+  ['journey', 'A 01', 'Journey'],
+  ['props', 'B 02', 'Properties'],
+  ['plan', 'C 03', '3D Model'],
+  ['budget', 'D 04', 'Budget'],
+  ['plans', 'E 05', 'Home Plans'],
+  ['log', 'F 06', 'Change Log']
+];
+
+function renderNav() {
+  document.getElementById('nav').innerHTML = TABS.map(([id, code, label]) =>
+    `<button class="${activeTab === id ? 'on' : ''}" onclick="switchTab('${id}')"><span class="code">${code}</span><span class="lbl">${label}</span></button>`
+  ).join('');
+  document.querySelectorAll('.tabs > section').forEach(el => {
+    el.classList.toggle('on', el.id === 't-' + activeTab);
+  });
+}
+
+function switchTab(id) {
+  activeTab = id;
+  renderNav();
+  if (id === 'plan') setTimeout(initOrUpdate3D, 50);
+}
+
+function render() {
+  renderNav();
+  const done = S.steps.filter(s => s.done).length;
+  const total = S.steps.length || 1;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('pcttxt').textContent = `${done}/${total}`;
+  document.getElementById('pbar').style.width = pct + '%';
+
+  document.getElementById('mnotes').value = S.mnotes || '';
+  document.getElementById('steps').innerHTML = S.steps.map((s, i) => `
+    <div class="step ${s.done ? 'done' : ''}">
+      <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleStep(${i}, this.checked)">
+      <div class="n">${esc(s.t)}</div>
+      <input type="date" value="${s.d || ''}" onchange="setStepDate(${i}, this.value)">
+      <button class="btn g sm" onclick="delStep(${i})">×</button>
+    </div>`).join('');
+
+  document.getElementById('props').innerHTML = S.props.map((p, i) => `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>${esc(p.addr)}</h2>
+          <div style="font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:4px">
+            £${Number(p.price).toLocaleString()} · ${p.beds} BED ${p.link ? `· <a href="${esc(p.link)}" target="_blank" style="color:var(--ink)">VIEW LISTING ↗</a>` : ''}
+          </div>
+        </div>
+        <select style="width:auto" onchange="setPropStatus(${i}, this.value)">
+          ${['Interested','Viewing booked','Viewed','Offer made','Offer accepted','Rejected','Chosen'].map(st =>
+            `<option ${p.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+        </select>
+      </div>
+      <div class="gal">
+        ${(p.photos || []).map((url, pi) => `
+          <div class="ph">
+            <img src="${url}" onclick="openLightbox('${url}')">
+            <button onclick="delPropPhoto(${i}, ${pi})">×</button>
+          </div>`).join('')}
+        <label class="add">
+          + Upload Photos
+          <input type="file" accept="image/*" multiple style="display:none" onchange="uploadPropPhotos(${i}, this.files)">
+        </label>
+      </div>
+      <label>Property Notes</label>
+      <textarea onchange="S.props[${i}].notes=this.value;note('Updated notes for ${esc(p.addr)}');save()">${esc(p.notes)}</textarea>
+    </div>`).join('');
+
+  const b = S.budget;
+  document.getElementById('b-price').value = b.price;
+  document.getElementById('b-dep').value = b.deposit;
+  document.getElementById('b-rate').value = b.rate;
+  document.getElementById('b-term').value = b.term;
+
+  const loan = Math.max(0, b.price - b.deposit);
+  const depPct = b.price > 0 ? ((b.deposit / b.price) * 100).toFixed(1) : 0;
+  const r = (b.rate / 100) / 12;
+  const n = b.term * 12;
+  const mo = r > 0 ? (loan * r) / (1 - Math.pow(1 + r, -n)) : (n > 0 ? loan / n : 0);
+
+  document.getElementById('b-loan').textContent = '£' + Math.round(loan).toLocaleString();
+  document.getElementById('b-pct').textContent = depPct + '%';
+  document.getElementById('b-mo').textContent = '£' + Math.round(mo).toLocaleString();
+
+  let extraTotal = 0;
+  document.getElementById('b-costs').innerHTML = (b.costs || []).map((c, i) => {
+    extraTotal += Number(c.amt || 0);
+    return `<div class="step"><div class="n">${esc(c.n)}</div><b style="font-family:var(--mono)">£${Number(c.amt).toLocaleString()}</b><button class="btn g sm" onclick="delCost(${i})">×</button></div>`;
+  }).join('');
+  document.getElementById('b-upfront').textContent = '£' + Math.round(Number(b.deposit) + extraTotal).toLocaleString();
+
+  let loSum = 0, hiSum = 0;
+  document.getElementById('plans').innerHTML = (S.plans || []).map((pl, i) => {
+    loSum += Number(pl.lo || 0);
+    hiSum += Number(pl.hi || 0);
+    const est = (pl.lo || pl.hi) ? `£${Number(pl.lo).toLocaleString()} – £${Number(pl.hi).toLocaleString()}` : 'TBD';
+    return `<div class="step"><div class="n">${esc(pl.n)}</div><span class="tag">${est}</span><button class="btn g sm" onclick="delPlan(${i})">×</button></div>`;
+  }).join('');
+  document.getElementById('pl-total').textContent = `EST. TOTAL: £${loSum.toLocaleString()} – £${hiSum.toLocaleString()}`;
+
+  document.getElementById('logs').innerHTML = (S.logs || []).map(l =>
+    `<div class="log"><span>${esc(l.msg)}</span><time>${esc(l.t)}</time></div>`
+  ).join('');
+
+  if (activeTab === 'plan') renderRoomButtons();
+}
+
+function toggleStep(i, val) {
+  S.steps[i].done = val;
+  if (val && !S.steps[i].d) S.steps[i].d = new Date().toISOString().slice(0, 10);
+  note((val ? 'Completed: ' : 'Unchecked: ') + S.steps[i].t);
+  save(); render();
+}
+function setStepDate(i, val) { S.steps[i].d = val; note(`Set date ${val} for "${S.steps[i].t}"`); save(); render(); }
+function addStep() {
+  const inp = document.getElementById('newstep');
+  if (!inp.value.trim()) return;
+  S.steps.push({ t: inp.value.trim(), d: '', done: false });
+  note('Added step: ' + inp.value.trim());
+  inp.value = ''; save(); render();
+}
+function delStep(i) { note('Removed step: ' + S.steps[i].t); S.steps.splice(i, 1); save(); render(); }
+function addProp() {
+  const addr = document.getElementById('p-addr').value.trim();
+  if (!addr) return;
+  S.props.push({
+    addr,
+    price: +document.getElementById('p-price').value || 0,
+    beds: +document.getElementById('p-beds').value || 0,
+    link: document.getElementById('p-link').value.trim(),
+    notes: document.getElementById('p-notes').value.trim(),
+    status: 'Interested',
+    photos: []
+  });
+  note('Added property: ' + addr);
+  ['p-addr','p-price','p-beds','p-link','p-notes'].forEach(id => document.getElementById(id).value = '');
+  save(); render();
+}
+function setPropStatus(i, st) { S.props[i].status = st; note(`Changed ${S.props[i].addr} status to "${st}"`); save(); render(); }
+function addCost() {
+  const n = document.getElementById('c-name').value.trim();
+  const amt = +document.getElementById('c-amt').value || 0;
+  if (!n) return;
+  S.budget.costs.push({ n, amt });
+  note(`Added cost: ${n} (£${amt})`);
+  document.getElementById('c-name').value = ''; document.getElementById('c-amt').value = '';
+  save(); render();
+}
+function delCost(i) { note('Removed cost: ' + S.budget.costs[i].n); S.budget.costs.splice(i, 1); save(); render(); }
+function addPlan() {
+  const n = document.getElementById('pl-n').value.trim();
+  if (!n) return;
+  const lo = +document.getElementById('pl-lo').value || 0;
+  const hi = +document.getElementById('pl-hi').value || 0;
+  S.plans.push({ n, lo, hi });
+  note('Added home plan: ' + n);
+  ['pl-n','pl-lo','pl-hi'].forEach(id => document.getElementById(id).value = '');
+  save(); render();
+}
+function delPlan(i) { note('Removed home plan: ' + S.plans[i].n); S.plans.splice(i, 1); save(); render(); }
+function addManualNote() {
+  const inp = document.getElementById('lognote');
+  if (!inp.value.trim()) return;
+  note(inp.value.trim()); inp.value = ''; save(); render();
+}
+
+async function uploadToBucket(file) {
+  const ext = file.name.split('.').pop();
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  setSyncStatus('UPLOADING PHOTO...', '#c99a2e');
+  const { error } = await sb.storage.from('journey-photos').upload(path, file);
+  if (error) {
+    alert('Photo upload failed: ' + error.message);
+    setSyncStatus('UPLOAD FAILED', '#e0522c');
+    return null;
+  }
+  const { data } = sb.storage.from('journey-photos').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function uploadPropPhotos(propIdx, files) {
+  for (const f of files) {
+    const url = await uploadToBucket(f);
+    if (url) {
+      if (!S.props[propIdx].photos) S.props[propIdx].photos = [];
+      S.props[propIdx].photos.push(url);
+      note('Uploaded photo to ' + S.props[propIdx].addr);
+    }
+  }
+  await save(); render();
+}
+
+function delPropPhoto(propIdx, photoIdx) {
+  S.props[propIdx].photos.splice(photoIdx, 1);
+  note('Removed photo from ' + S.props[propIdx].addr);
+  save(); render();
+}
+
+async function uploadRoomPhotos(roomId, files) {
+  for (const f of files) {
+    const url = await uploadToBucket(f);
+    if (url) {
+      if (!S.roomPhotos[roomId]) S.roomPhotos[roomId] = [];
+      S.roomPhotos[roomId].push(url);
+      note('Uploaded photo to 3D room: ' + roomId);
+    }
+  }
+  await save(); renderRoomPanel();
+}
+
+function delRoomPhoto(roomId, idx) {
+  S.roomPhotos[roomId].splice(idx, 1);
+  save(); renderRoomPanel();
+}
+
+function openLightbox(url) {
+  document.getElementById('lb-img').src = url;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// --- 3D SPATIAL MODEL ---
+const ROOMS_DATA = {
+  now: [
+    { id:'reception', floor:0, name:'Reception Room', x:0, y:0, z:-3.2, w:4.2, h:2.4, d:3.6, color:0xd8d5ce, info:'Front ground-floor living/reception room.' },
+    { id:'kitchen', floor:0, name:'Kitchen', x:0, y:0, z:0.3, w:4.2, h:2.4, d:3.0, color:0xc8d1c9, info:'Central kitchen between reception and rear shower room.' },
+    { id:'shower', floor:0, name:'Ground Shower Room', x:-0.7, y:0, z:2.8, w:2.8, h:2.4, d:1.8, color:0xbecad4, info:'Current ground-floor shower room & WC (only bathroom in the house right now).' },
+    { id:'shed1', floor:0, name:'Shed 01 (Current)', x:-0.6, y:0, z:4.6, w:2.2, h:2.1, d:1.5, color:0xd1c7bc, info:'First brick/garden shed behind the shower room (4\'3" × 3\'11").' },
+    { id:'shed2', floor:0, name:'Shed 02 (Current)', x:-0.6, y:0, z:6.3, w:2.2, h:2.1, d:1.5, color:0xc2b7ac, info:'Second rear garden shed.' },
+    { id:'garden', floor:0, name:'Rear Garden (~46ft)', x:0, y:0, z:9.5, w:4.4, h:0.2, d:4.5, color:0x9eb098, info:'Private rear garden (~46ft long × 14ft wide).' },
+    { id:'bed1', floor:1, name:'Bedroom 01', x:0, y:2.6, z:-3.2, w:4.2, h:2.4, d:3.5, color:0xe0d6cc, info:'Main front double bedroom with two windows.' },
+    { id:'bed2', floor:1, name:'Bedroom 02', x:0.5, y:2.6, z:0.2, w:3.2, h:2.4, d:3.0, color:0xd6cfd9, info:'Middle double bedroom.' },
+    { id:'bed3', floor:1, name:'Bedroom 03 (11\'6" × 7\'10")', x:-0.6, y:2.6, z:2.8, w:2.8, h:2.4, d:2.0, color:0xe3dcc8, info:'Rear single bedroom (11ft 6in × 7ft 10in).' }
+  ],
+  after: [
+    { id:'reception', floor:0, name:'Reception Room', x:0, y:0, z:-3.2, w:4.2, h:2.4, d:3.6, color:0xd8d5ce, info:'Dedicated front living room.' },
+    { id:'kitchen', floor:0, name:'Kitchen', x:0, y:0, z:0.3, w:4.2, h:2.4, d:3.0, color:0xc8d1c9, info:'Kitchen opening straight into the new dining room.' },
+    { id:'dining', floor:0, name:'New Dining Area', x:-0.6, y:0, z:2.8, w:3.0, h:2.4, d:1.8, color:0xe6cbb3, info:'Converted from the old ground-floor shower room, with double doors opening straight into the conservatory.' },
+    { id:'conservatory', floor:0, name:'Conservatory & Pond', x:-0.6, y:0, z:4.6, w:2.3, h:2.2, d:1.6, color:0x9cc4a7, info:'Shed 01 converted (4\'3" × 3\'11") with rooflight, humidistat fan, sloped 75×65cm EPDM pond (120–150L), Medaka, White Clouds, Cherry Shrimp, Kentia Palm & Papyrus.' },
+    { id:'laundry', floor:0, name:'Laundry & Storage', x:-0.6, y:0, z:6.3, w:2.2, h:2.1, d:1.5, color:0xb5c2cf, info:'Shed 02 converted into utility, washing machine & garden storage.' },
+    { id:'garden_after', floor:0, name:'Garden, Veg & Hens', x:0, y:0, z:9.5, w:4.4, h:0.2, d:4.5, color:0x9eb098, info:'Rear garden featuring raised vegetable beds, compost bin, bird bath/feeder, and hen setup.' },
+    { id:'bed1', floor:1, name:'Bedroom 01', x:0, y:2.6, z:-3.2, w:4.2, h:2.4, d:3.5, color:0xe0d6cc, info:'Main front double bedroom.' },
+    { id:'bed2', floor:1, name:'Bedroom 02', x:0.5, y:2.6, z:0.2, w:3.2, h:2.4, d:3.0, color:0xd6cfd9, info:'Second double bedroom.' },
+    { id:'upstairs_bath', floor:1, name:'Upstairs Bathroom', x:-0.6, y:2.6, z:2.8, w:2.8, h:2.4, d:2.0, color:0x9cbdd1, info:'Bedroom 03 (11\'6" × 7\'10") converted into a full upstairs family bathroom (requires Building Control sign-off).' }
+  ]
+};
+
+let scene, camera, renderer, roomMeshes = [];
+let isDragging = false, prevX = 0, prevY = 0, theta = 0.72, phi = 0.85, radius = 16;
+
+function setPlanMode(m) {
+  planMode = m;
+  document.getElementById('mode-now').className = m === 'now' ? 'btn' : 'btn g';
+  document.getElementById('mode-after').className = m === 'after' ? 'btn' : 'btn g';
+  document.getElementById('hud-label').textContent = (m === 'now' ? 'MODE: CURRENT LAYOUT' : 'MODE: POST-RENOVATION') + ' // DRAG TO ORBIT · SCROLL TO ZOOM';
+  selectedRoomId = null;
+  build3DRooms();
+  renderRoomButtons();
+}
+
+function setFloor(f) {
+  currentFloor = f;
+  ['both','0','1'].forEach(k => {
+    document.getElementById('fl-' + k).className = f === k ? 'btn sm' : 'btn g sm';
+  });
+  build3DRooms();
+}
+
+function initOrUpdate3D() {
+  const el = document.getElementById('c3d');
+  if (!renderer) {
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(45, el.clientWidth / el.clientHeight, 0.1, 100);
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(el.clientWidth, el.clientHeight);
+    el.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.82));
+    const dir = new THREE.DirectionalLight(0xffffff, 0.55);
+    dir.position.set(10, 20, 10);
+    scene.add(dir);
+
+    el.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; prevY = e.clientY; });
+    window.addEventListener('pointerup', () => isDragging = false);
+    el.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      theta -= (e.clientX - prevX) * 0.01;
+      phi = Math.max(0.2, Math.min(1.45, phi - (e.clientY - prevY) * 0.01));
+      prevX = e.clientX; prevY = e.clientY;
+      updateCamera();
+    });
+    el.addEventListener('wheel', e => {
+      e.preventDefault();
+      radius = Math.max(7, Math.min(28, radius + e.deltaY * 0.01));
+      updateCamera();
+    }, { passive: false });
+
+    window.addEventListener('resize', () => {
+      if (!el.clientWidth) return;
+      camera.aspect = el.clientWidth / el.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(el.clientWidth, el.clientHeight);
+    });
+    animate3D();
+  }
+  updateCamera();
+  build3DRooms();
+  renderRoomButtons();
+}
+
+function updateCamera() {
+  if (!camera) return;
+  camera.position.x = radius * Math.sin(phi) * Math.sin(theta);
+  camera.position.y = radius * Math.cos(phi) + 1.5;
+  camera.position.z = radius * Math.sin(phi) * Math.cos(theta) + 2;
+  camera.lookAt(0, 1.2, 2);
+}
+
+function build3DRooms() {
+  if (!scene) return;
+  roomMeshes.forEach(m => scene.remove(m));
+  roomMeshes = [];
+  const list = ROOMS_DATA[planMode].filter(r => currentFloor === 'both' || String(r.floor) === currentFloor);
+  list.forEach(r => {
+    const geo = new THREE.BoxGeometry(r.w, r.h, r.d);
+    const isSel = selectedRoomId === r.id;
+    const mat = new THREE.MeshLambertMaterial({
+      color: isSel ? 0xe0522c : r.color,
+      transparent: true,
+      opacity: r.h < 0.5 ? 0.95 : 0.88
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(r.x, r.y + r.h / 2, r.z);
+    const edges = new THREE.EdgesGeometry(geo);
+    const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0x111111 }));
+    mesh.add(line);
+    scene.add(mesh);
+    roomMeshes.push(mesh);
+  });
+}
+
+function animate3D() {
+  requestAnimationFrame(animate3D);
+  if (renderer && scene && camera) renderer.render(scene, camera);
+}
+
+function renderRoomButtons() {
+  const list = ROOMS_DATA[planMode];
+  if (!selectedRoomId && list.length) selectedRoomId = list[0].id;
+  document.getElementById('rbtns').innerHTML = list.map((r, idx) =>
+    `<button class="btn sm ${selectedRoomId === r.id ? '' : 'g'}" onclick="selectRoom('${r.id}')">0${idx+1} · ${esc(r.name)}</button>`
+  ).join('');
+  renderRoomPanel();
+}
+
+function selectRoom(id) {
+  selectedRoomId = id;
+  build3DRooms();
+  renderRoomButtons();
+}
+
+function renderRoomPanel() {
+  const r = ROOMS_DATA[planMode].find(x => x.id === selectedRoomId);
+  if (!r) return;
+  const photos = S.roomPhotos[r.id] || [];
+  document.getElementById('rpanel').innerHTML = `
+    <div style="margin-top:14px;padding:16px;border:1px solid var(--line);background:var(--bg)">
+      <div class="row">
+        <b style="font-family:var(--disp);font-size:1.1rem">${esc(r.name)}</b>
+        <span class="tag">${r.floor === 0 ? 'GROUND FLOOR' : 'FIRST FLOOR'}</span>
+      </div>
+      <p style="color:var(--mute);margin:8px 0 0">${esc(r.info)}</p>
+      <div class="gal">
+        ${photos.map((url, idx) => `
+          <div class="ph">
+            <img src="${url}" onclick="openLightbox('${url}')">
+            <button onclick="delRoomPhoto('${r.id}', ${idx})">×</button>
+          </div>`).join('')}
+        <label class="add">
+          + Upload Room Photo
+          <input type="file" accept="image/*" multiple style="display:none" onchange="uploadRoomPhotos('${r.id}', this.files)">
+        </label>
+      </div>
+    </div>`;
+}
+
+initAuth();
+</script>
+</body>
+</html>
